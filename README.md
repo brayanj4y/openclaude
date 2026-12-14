@@ -1,22 +1,22 @@
-# OpenClaude
+# openclaude
 
-Use Claude Code with **any LLM** — not just Claude.
+use claude code with **any llm**, not just claude.
 
-OpenClaude is a fork of the [Claude Code source leak](https://gitlawb.com/node/repos/z6MkgKkb/instructkr-claude-code) (exposed via npm source maps on March 31, 2026). We added an OpenAI-compatible provider shim so you can plug in GPT-4o, DeepSeek, Gemini, Llama, Mistral, or any model that speaks the OpenAI chat completions API. It now also supports the ChatGPT Codex backend for `codexplan` and `codexspark`.
+openclaude is a fork of the [claude code source leak](https://gitlawb.com/node/repos/z6MkgKkb/instructkr-claude-code) (exposed via npm source maps on march 31, 2026). we added an openai-compatible provider shim so you can plug in gpt-4o, deepseek, gemini, llama, mistral, or any model that speaks the openai chat completions api. it now also supports the chatgpt codex backend for `codexplan` and `codexspark`.
 
-All of Claude Code's tools work — bash, file read/write/edit, grep, glob, agents, tasks, MCP — just powered by whatever model you choose.
+you still get claude code's tools: bash, file reads and edits, grep, glob, agents, tasks, and mcp. you pick the model.
 
 ---
 
-## Install
+## install
 
-### Option A: npm (recommended)
+### option a: npm (recommended)
 
 ```bash
 npm install -g @gitlawb/openclaude
 ```
 
-### Option B: From source (requires Bun)
+### option b: from source (requires bun)
 
 ```bash
 # Clone from gitlawb
@@ -33,7 +33,7 @@ bun run build
 npm link
 ```
 
-### Option C: Run directly with Bun (no build step)
+### option c: run directly with bun (no build step)
 
 ```bash
 git clone https://node.gitlawb.com/z6MkqDnb7Siv3Cwj7pGJq4T5EsUisECqR8KpnDLwcaZq5TPr/openclaude.git
@@ -44,9 +44,9 @@ bun run dev
 
 ---
 
-## Quick Start
+## quick start
 
-### 1. Set 3 environment variables
+### 1. set 3 environment variables
 
 ```bash
 export CLAUDE_CODE_USE_OPENAI=1
@@ -54,7 +54,7 @@ export OPENAI_API_KEY=sk-your-key-here
 export OPENAI_MODEL=gpt-4o
 ```
 
-### 2. Run it
+### 2. run it
 
 ```bash
 # If installed via npm
@@ -66,15 +66,15 @@ bun run dev
 node dist/cli.mjs
 ```
 
-That's it. The tool system, streaming, file editing, multi-step reasoning — everything works through the model you picked.
+that's it. the tool system, streaming, file editing, multi-step reasoning — everything works through the model you picked.
 
-The npm package name is `@gitlawb/openclaude`, but the installed CLI command is still `openclaude`.
+the npm package name is `@gitlawb/openclaude`, but the installed cli command is still `openclaude`.
 
 ---
 
-## Provider Examples
+## provider examples
 
-### OpenAI
+### openai
 
 ```bash
 export CLAUDE_CODE_USE_OPENAI=1
@@ -82,13 +82,13 @@ export OPENAI_API_KEY=sk-...
 export OPENAI_MODEL=gpt-4o
 ```
 
-### Codex via ChatGPT auth
+### codex via chatgpt auth
 
-`codexplan` maps to GPT-5.4 on the Codex backend with high reasoning.
-`codexspark` maps to GPT-5.3 Codex Spark for faster loops.
+`codexplan` maps to gpt-5.4 on the codex backend with high reasoning.
+`codexspark` maps to gpt-5.3 codex spark for faster loops.
 
-If you already use the Codex CLI, OpenClaude will read `~/.codex/auth.json`
-automatically. You can also point it elsewhere with `CODEX_AUTH_JSON_PATH` or
+if you already use the codex cli, openclaude will read `~/.codex/auth.json`
+automatically. you can also point it elsewhere with `CODEX_AUTH_JSON_PATH` or
 override the token directly with `CODEX_API_KEY`.
 
 ```bash
@@ -101,7 +101,7 @@ export CODEX_API_KEY=...
 openclaude
 ```
 
-### DeepSeek
+### deepseek
 
 ```bash
 export CLAUDE_CODE_USE_OPENAI=1
@@ -110,7 +110,7 @@ export OPENAI_BASE_URL=https://api.deepseek.com/v1
 export OPENAI_MODEL=deepseek-chat
 ```
 
-### Google Gemini (via OpenRouter)
+### google gemini (via openrouter)
 
 ```bash
 export CLAUDE_CODE_USE_OPENAI=1
@@ -119,7 +119,7 @@ export OPENAI_BASE_URL=https://openrouter.ai/api/v1
 export OPENAI_MODEL=google/gemini-2.0-flash
 ```
 
-### Ollama (local, free)
+### ollama (local, free)
 
 ```bash
 ollama pull llama3.3:70b
@@ -130,7 +130,7 @@ export OPENAI_MODEL=llama3.3:70b
 # no API key needed for local models
 ```
 
-### LM Studio (local)
+### lm studio (local)
 
 ```bash
 export CLAUDE_CODE_USE_OPENAI=1
@@ -138,7 +138,7 @@ export OPENAI_BASE_URL=http://localhost:1234/v1
 export OPENAI_MODEL=your-model-name
 ```
 
-### Together AI
+### together ai
 
 ```bash
 export CLAUDE_CODE_USE_OPENAI=1
@@ -147,7 +147,7 @@ export OPENAI_BASE_URL=https://api.together.xyz/v1
 export OPENAI_MODEL=meta-llama/Llama-3.3-70B-Instruct-Turbo
 ```
 
-### Groq
+### groq
 
 ```bash
 export CLAUDE_CODE_USE_OPENAI=1
@@ -156,7 +156,7 @@ export OPENAI_BASE_URL=https://api.groq.com/openai/v1
 export OPENAI_MODEL=llama-3.3-70b-versatile
 ```
 
-### Mistral
+### mistral
 
 ```bash
 export CLAUDE_CODE_USE_OPENAI=1
@@ -165,7 +165,7 @@ export OPENAI_BASE_URL=https://api.mistral.ai/v1
 export OPENAI_MODEL=mistral-large-latest
 ```
 
-### Azure OpenAI
+### azure openai
 
 ```bash
 export CLAUDE_CODE_USE_OPENAI=1
@@ -176,25 +176,25 @@ export OPENAI_MODEL=gpt-4o
 
 ---
 
-## Environment Variables
+## environment variables
 
-| Variable | Required | Description |
+| variable | required | description |
 |----------|----------|-------------|
-| `CLAUDE_CODE_USE_OPENAI` | Yes | Set to `1` to enable the OpenAI provider |
-| `OPENAI_API_KEY` | Yes* | Your API key (*not needed for local models like Ollama) |
-| `OPENAI_MODEL` | Yes | Model name (e.g. `gpt-4o`, `deepseek-chat`, `llama3.3:70b`) |
-| `OPENAI_BASE_URL` | No | API endpoint (defaults to `https://api.openai.com/v1`) |
-| `CODEX_API_KEY` | Codex only | Codex/ChatGPT access token override |
-| `CODEX_AUTH_JSON_PATH` | Codex only | Path to a Codex CLI `auth.json` file |
-| `CODEX_HOME` | Codex only | Alternative Codex home directory (`auth.json` will be read from here) |
+| `CLAUDE_CODE_USE_OPENAI` | yes | set to `1` to enable the openai provider |
+| `OPENAI_API_KEY` | yes* | your api key (*not needed for local models like ollama) |
+| `OPENAI_MODEL` | yes | model name (e.g. `gpt-4o`, `deepseek-chat`, `llama3.3:70b`) |
+| `OPENAI_BASE_URL` | no | api endpoint (defaults to `https://api.openai.com/v1`) |
+| `CODEX_API_KEY` | codex only | Codex/ChatGPT access token override |
+| `CODEX_AUTH_JSON_PATH` | codex only | path to a codex cli `auth.json` file |
+| `CODEX_HOME` | codex only | alternative codex home directory (`auth.json` will be read from here) |
 
-You can also use `ANTHROPIC_MODEL` to override the model name. `OPENAI_MODEL` takes priority.
+you can also use `ANTHROPIC_MODEL` to override the model name. `OPENAI_MODEL` takes priority.
 
 ---
 
-## Runtime Hardening
+## runtime hardening
 
-Use these commands to keep the CLI stable and catch environment mistakes early:
+use these commands to keep the cli stable and catch environment mistakes early:
 
 ```bash
 # quick startup sanity check
@@ -216,14 +216,14 @@ bun run hardening:check
 bun run hardening:strict
 ```
 
-Notes:
+notes:
 - `doctor:runtime` fails fast if `CLAUDE_CODE_USE_OPENAI=1` with a placeholder key (`SUA_CHAVE`) or a missing key for non-local providers.
-- Local providers (for example `http://localhost:11434/v1`) can run without `OPENAI_API_KEY`.
-- Codex profiles validate `CODEX_API_KEY` or the Codex CLI auth file and probe `POST /responses` instead of `GET /models`.
+- local providers (for example `http://localhost:11434/v1`) can run without `OPENAI_API_KEY`.
+- codex profiles validate `CODEX_API_KEY` or the codex cli auth file and probe `POST /responses` instead of `GET /models`.
 
-### Provider Launch Profiles
+### provider launch profiles
 
-Use profile launchers to avoid repeated environment setup:
+use profile launchers to avoid repeated environment setup:
 
 ```bash
 # one-time profile bootstrap (prefer viable local Ollama, otherwise OpenAI)
@@ -263,41 +263,41 @@ bun run dev:openai
 bun run dev:ollama
 ```
 
-`profile:recommend` ranks installed Ollama models for `latency`, `balanced`, or `coding`, and `profile:auto` can persist the recommendation directly.
-If no profile exists yet, `dev:profile` now uses the same goal-aware defaults when picking the initial model.
+`profile:recommend` ranks installed ollama models for `latency`, `balanced`, or `coding`, and `profile:auto` can persist the recommendation directly.
+if no profile exists yet, `dev:profile` now uses the same goal-aware defaults when picking the initial model.
 
-Use `--provider ollama` when you want a local-only path. Auto mode falls back to OpenAI when no viable local chat model is installed.
-Goal-based Ollama selection only recommends among models that are already installed and reachable from Ollama.
+use `--provider ollama` when you want a local-only path. auto mode falls back to openai when no viable local chat model is installed.
+goal-based ollama selection only recommends among models that are already installed and reachable from ollama.
 
-Use `profile:codex` or `--provider codex` when you want the ChatGPT Codex backend.
+use `profile:codex` or `--provider codex` when you want the chatgpt codex backend.
 
 `dev:openai`, `dev:ollama`, and `dev:codex` run `doctor:runtime` first and only launch the app if checks pass.
-For `dev:ollama`, make sure Ollama is running locally before launch.
+for `dev:ollama`, make sure ollama is running locally before launch.
 
 ---
 
-## What Works
+## what works
 
-- **All tools**: Bash, FileRead, FileWrite, FileEdit, Glob, Grep, WebFetch, WebSearch, Agent, MCP, LSP, NotebookEdit, Tasks
-- **Streaming**: Real-time token streaming
-- **Tool calling**: Multi-step tool chains (the model calls tools, gets results, continues)
-- **Images**: Base64 and URL images passed to vision models
-- **Slash commands**: /commit, /review, /compact, /diff, /doctor, etc.
-- **Sub-agents**: AgentTool spawns sub-agents using the same provider
-- **Memory**: Persistent memory system
+- **all tools**: bash, fileread, filewrite, fileedit, glob, grep, webfetch, websearch, agent, mcp, lsp, notebookedit, tasks
+- **streaming**: real-time token streaming
+- **tool calling**: multi-step tool chains (the model calls tools, gets results, continues)
+- **images**: base64 and url images passed to vision models
+- **slash commands**: /commit, /review, /compact, /diff, /doctor, etc.
+- **sub-agents**: agenttool spawns sub-agents using the same provider
+- **memory**: persistent memory system
 
-## What's Different
+## what's different
 
-- **No thinking mode**: Anthropic's extended thinking is disabled (OpenAI models use different reasoning)
-- **No prompt caching**: Anthropic-specific cache headers are skipped
-- **No beta features**: Anthropic-specific beta headers are ignored
-- **Token limits**: Defaults to 32K max output — some models may cap lower, which is handled gracefully
+- **no thinking mode**: anthropic's extended thinking is disabled (openai models use different reasoning)
+- **no prompt caching**: anthropic-specific cache headers are skipped
+- **no beta features**: anthropic-specific beta headers are ignored
+- **token limits**: defaults to 32k max output — some models may cap lower, which is handled gracefully
 
 ---
 
-## How It Works
+## how it works
 
-The shim (`src/services/api/openaiShim.ts`) sits between Claude Code and the LLM API:
+the shim (`src/services/api/openaiShim.ts`) sits between claude code and the llm api:
 
 ```
 Claude Code Tool System
@@ -315,36 +315,36 @@ Claude Code Tool System
   Any compatible model
 ```
 
-It translates:
-- Anthropic message blocks → OpenAI messages
-- Anthropic tool_use/tool_result → OpenAI function calls
-- OpenAI SSE streaming → Anthropic stream events
-- Anthropic system prompt arrays → OpenAI system messages
+it translates:
+- anthropic message blocks → openai messages
+- anthropic tool_use/tool_result → openai function calls
+- openai sse streaming → anthropic stream events
+- anthropic system prompt arrays → openai system messages
 
-The rest of Claude Code doesn't know it's talking to a different model.
+the rest of claude code doesn't know it's talking to a different model.
 
 ---
 
-## Model Quality Notes
+## model quality notes
 
-Not all models are equal at agentic tool use. Here's a rough guide:
+not all models are equal at agentic tool use. here's a rough guide:
 
-| Model | Tool Calling | Code Quality | Speed |
+| model | tool calling | code quality | speed |
 |-------|-------------|-------------|-------|
-| GPT-4o | Excellent | Excellent | Fast |
-| DeepSeek-V3 | Great | Great | Fast |
-| Gemini 2.0 Flash | Great | Good | Very Fast |
-| Llama 3.3 70B | Good | Good | Medium |
-| Mistral Large | Good | Good | Fast |
-| GPT-4o-mini | Good | Good | Very Fast |
-| Qwen 2.5 72B | Good | Good | Medium |
-| Smaller models (<7B) | Limited | Limited | Very Fast |
+| gpt-4o | excellent | excellent | fast |
+| deepseek-v3 | great | great | fast |
+| gemini 2.0 flash | great | good | very fast |
+| llama 3.3 70b | good | good | medium |
+| mistral large | good | good | fast |
+| gpt-4o-mini | good | good | very fast |
+| qwen 2.5 72b | good | good | medium |
+| smaller models (<7b) | limited | limited | very fast |
 
-For best results, use models with strong function/tool calling support.
+for best results, use models with strong function/tool calling support.
 
 ---
 
-## Files Changed from Original
+## files changed from original
 
 ```
 src/services/api/openaiShim.ts   — NEW: OpenAI-compatible API shim (724 lines)
@@ -355,18 +355,18 @@ src/utils/model/model.ts         — Respects OPENAI_MODEL for defaults
 src/utils/auth.ts                — Recognizes OpenAI as valid 3P provider
 ```
 
-6 files changed. 786 lines added. Zero dependencies added.
+6 files changed. 786 lines added. zero dependencies added.
 
 ---
 
-## Origin
+## origin
 
-This is a fork of [instructkr/claude-code](https://gitlawb.com/node/repos/z6MkgKkb/instructkr-claude-code), which mirrored the Claude Code source snapshot that became publicly accessible through an npm source map exposure on March 31, 2026.
+this is a fork of [instructkr/claude-code](https://gitlawb.com/node/repos/z6MkgKkb/instructkr-claude-code), which mirrored the claude code source snapshot that became publicly accessible through an npm source map exposure on march 31, 2026.
 
-The original Claude Code source is the property of Anthropic. This repository is not affiliated with or endorsed by Anthropic.
+the original claude code source is the property of anthropic. this repository is not affiliated with or endorsed by anthropic.
 
 ---
 
-## License
+## license
 
-This repository is provided for educational and research purposes. The original source code is subject to Anthropic's terms. The OpenAI shim additions are public domain.
+this repository is provided for educational and research purposes. the original source code is subject to anthropic's terms. the openai shim additions are public domain.
